@@ -1,11 +1,13 @@
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { createSecureContext } from 'node:tls';
 
-// Allow access over Tailscale MagicDNS (*.ts.net) in dev. Vite 5 otherwise
+// Allow access over Tailscale MagicDNS (*.ts.net) in dev. Vite otherwise
 // blocks requests whose Host header it doesn't recognize. Extra hosts can be
 // added via ALLOWED_HOSTS (comma-separated); any *.ts.net name is allowed by
 // the leading-dot entry so this isn't pinned to one tailnet.
@@ -64,10 +66,12 @@ console.log(
 );
 
 export default defineConfig({
-  plugins: [sveltekit()],
-  // Keep Svelte 4's SSR runtime intact. Rebundling its empty onMount function
-  // changes its formatting and breaks SvelteKit 2's legacy-runtime detection.
-  ssr: { external: ['svelte'] },
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+      preprocess: vitePreprocess()
+    })
+  ],
   server: {
     // Port comes from PORT (set by PM2 / ecosystem.config.cjs); 3117 standalone.
     port: Number(process.env.PORT) || 3117,

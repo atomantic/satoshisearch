@@ -1,10 +1,10 @@
 import type { PageServerLoad, Actions } from './$types';
-import { openDb } from '$server/db';
-import { recentAudit, verifyAudit } from '$server/rescue/audit';
-import { isVaultConfigured } from '$server/rescue/vault';
-import { assessRescueReadiness } from '$server/rescue/readiness';
-import { effectiveRescue } from '$server/settings';
-import { addressLink, txLink } from '$server/links';
+import { openDb } from '#server/db';
+import { recentAudit, verifyAudit } from '#server/rescue/audit';
+import { isVaultConfigured } from '#server/rescue/vault';
+import { assessRescueReadiness } from '#server/rescue/readiness';
+import { effectiveRescue } from '#server/settings';
+import { addressLink, txLink } from '#server/links';
 
 export const load: PageServerLoad = async ({ url }) => {
   const db = openDb();

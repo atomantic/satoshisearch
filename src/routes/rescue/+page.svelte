@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData, ActionData } from './$types';
   import { enhance } from '$app/forms';
-  import { btcShort, shortAddr, timeAgo } from '$lib/format';
+  import { btcShort, shortAddr, timeAgo } from '#lib/format.ts';
 
   export let data: PageData;
   export let form: ActionData;

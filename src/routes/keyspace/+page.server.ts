@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { analyzeKeyspace } from '$server/keyspace';
-import { addressLink } from '$server/links';
-import { openDb } from '$server/db';
+import { analyzeKeyspace } from '#server/keyspace';
+import { addressLink } from '#server/links';
+import { openDb } from '#server/db';
 
 export const load: PageServerLoad = async () => {
   const db = openDb();

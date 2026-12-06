@@ -1,19 +1,19 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
-import { grinder, lastGrindCursor } from '$server/grinder/engine';
-import { kangaroo } from '$server/grinder/kangaroo-engine';
-import { makeSource, listSources } from '$server/grinder/registry';
-import { matchSetCounts, latestRichlistSnapshot } from '$server/grinder/loadset';
-import { listDevices } from '$server/grinder/devices';
-import { effectiveRescue, effectiveGrind, effectiveMatchSet } from '$server/settings';
-import { addressLink } from '$server/links';
-import { btcShort } from '$lib/format';
+import { grinder, lastGrindCursor } from '#server/grinder/engine';
+import { kangaroo } from '#server/grinder/kangaroo-engine';
+import { makeSource, listSources } from '#server/grinder/registry';
+import { matchSetCounts, latestRichlistSnapshot } from '#server/grinder/loadset';
+import { listDevices } from '#server/grinder/devices';
+import { effectiveRescue, effectiveGrind, effectiveMatchSet } from '#server/settings';
+import { addressLink } from '#server/links';
+import { btcShort } from '#lib/format.ts';
 import {
   PUBLIC_SCAN_NOTES,
   parseShardToken,
   isWindowSpecified,
   type WindowSpec
-} from '$server/grinder/range-window';
+} from '#server/grinder/range-window';
 
 /** Unified job id: `grind:<sourceId>` or `kangaroo:<n>`. */
 export type JobId = string;

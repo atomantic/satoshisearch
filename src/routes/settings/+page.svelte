@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { PageData, ActionData } from './$types';
-  import { enhance } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
-  import { timeAgo } from '$lib/format';
+  import { enhance, type SubmitFunction } from '$app/forms';
+  import { timeAgo } from '#lib/format.ts';
   export let data: PageData;
   export let form: ActionData;
   let busy = '';

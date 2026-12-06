@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { getPuzzleRows } from '$server/indexer/puzzles';
-import { addressLink, txLink } from '$server/links';
+import { getPuzzleRows } from '#server/indexer/puzzles';
+import { addressLink, txLink } from '#server/links';
 
 export const load: PageServerLoad = async () => {
   const rows = getPuzzleRows();

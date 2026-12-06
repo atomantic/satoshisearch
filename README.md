@@ -39,9 +39,14 @@ always queries by **script hash** = `sha256(scriptPubKey)`. Verified: block-1000
 
 ## Development
 
+Use Node.js 22.17 or newer. SvelteKit 3 requires Svelte 5, Vite 8, the Svelte
+Vite plugin 7 and TypeScript 6 or another supported TypeScript release.
+Keep those peer requirements and adapter-node's SvelteKit peer requirement in
+sync when upgrading the toolchain.
+
 ```sh
 cp .env.example .env          # point MEMPOOL_API_URL at your node
-npm install
+npm ci --strict-peer-deps
 npm run grind:build           # optional but recommended: satoshi-grind + satoshi-kangaroo
 npm run kangaroo:selftest     # Pollard's kangaroo self-check
 npm run index:puzzles         # derive & classify all 256 puzzles from the chain
@@ -49,6 +54,7 @@ npm run richlist:refresh      # fetch ≥1 BTC single-key richlist (loyce) + imp
 npm run rescue:check          # pre-flight for a realtime weak-key race
 npm run dev                   # http://localhost:3117
 npm test                      # unit tests (script/P2PK primitives)
+npm run check                 # generated route types and Svelte diagnostics
 npm run test:production       # build + isolated production page/form smoke test
 ```
 

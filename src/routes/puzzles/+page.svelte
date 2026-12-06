@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { btcShort, shortAddr } from '$lib/format';
+  import { btcShort, shortAddr } from '#lib/format.ts';
 
   export let data: PageData;
 
