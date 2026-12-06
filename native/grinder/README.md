@@ -7,7 +7,7 @@ Replaces the pure-JS `@noble/curves` worker for the per-key path
 
 ## Build
 
-Requires `cc`, `cmake`, `make`, `git` (first build clones libsecp256k1).
+Requires `cc`, `cmake`, `make`, and `git`.
 
 ```sh
 # from repo root
@@ -23,6 +23,21 @@ make -C native/grinder
 ./native/grinder/satoshi-grind --selftest
 ./native/grinder/satoshi-grind --bench 500000
 ```
+
+### libsecp256k1 revision
+
+The Makefile fetches [upstream v0.8.0](https://github.com/bitcoin-core/secp256k1/releases/tag/v0.8.0)
+at commit `6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d` and checks it out detached.
+GitHub [verified the annotated tag's signature](https://api.github.com/repos/bitcoin-core/secp256k1/git/tags/18f07c42218765cd46148d74d9fe575795f56dce)
+and resolved the tag to that commit. Docker uses the same Makefile and excludes
+host build artifacts. Every build checks the checkout before using it. If a
+previous build left a different or modified checkout, move
+`native/grinder/third_party/secp256k1` aside and rerun the build.
+
+On 2026-12-06, [upstream's published advisories](https://github.com/bitcoin-core/secp256k1/security/advisories)
+listed no entries, and an [OSV commit query](https://google.github.io/osv.dev/api/#tag/api/operation/OSV_Query)
+for the pinned SHA returned no matches. These checks cover published, indexed
+advisories and depend on the databases' mapping to this upstream commit.
 
 ## Runtime
 
