@@ -8,3 +8,7 @@ data
 !.env.example
 *.log
 umbrel
+native/grinder/third_party/
+native/grinder/*.o
+native/grinder/*.d
+native/grinder/satoshi-*

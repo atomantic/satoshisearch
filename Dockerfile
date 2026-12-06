@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY native/grinder/ ./
-# third_party may already be present; Makefile clones if missing
+# The Makefile fetches and verifies the pinned revision in this stage.
 RUN make -j"$(nproc)" \
   && ./satoshi-grind --selftest \
   && ./satoshi-kangaroo --selftest
