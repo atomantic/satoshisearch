@@ -1,6 +1,10 @@
 <script lang="ts">
-  import '$lib/styles/app.css';
-  import { page } from '$app/stores';
+  import '#lib/styles/app.css';
+  import { afterNavigate } from '$app/navigation';
+  import { page } from '$app/state';
+  import type { Snippet } from 'svelte';
+
+  const { children }: { children: Snippet } = $props();
 
   const nav = [
     { href: '/', label: 'Dashboard' },
@@ -12,12 +16,14 @@
     { href: '/settings', label: 'Settings' }
   ];
 
-  $: path = $page.url.pathname;
+  const path = $derived(page.url.pathname);
   const active = (path: string, href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
   // Mobile menu toggle; closes on navigation.
-  let menuOpen = false;
-  $: if (path) menuOpen = false;
+  let menuOpen = $state(false);
+  afterNavigate(({ from, to }) => {
+    if (from?.url.pathname !== to?.url.pathname) menuOpen = false;
+  });
 </script>
 
 <div class="shell">
@@ -31,7 +37,7 @@
         class="menu-toggle"
         aria-label="Toggle navigation"
         aria-expanded={menuOpen}
-        on:click={() => (menuOpen = !menuOpen)}
+        onclick={() => (menuOpen = !menuOpen)}
       >
         {#if menuOpen}✕{:else}☰{/if}
       </button>
@@ -43,7 +49,7 @@
     </div>
   </header>
   <main class="container">
-    <slot />
+    {@render children()}
   </main>
   <footer class="container">
     <span class="faint"

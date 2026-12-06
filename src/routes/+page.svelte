@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { btcShort } from '$lib/format';
+  import { btcShort } from '#lib/format.ts';
   export let data: PageData;
   const c = data.cards;
 </script>

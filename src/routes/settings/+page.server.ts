@@ -1,14 +1,14 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
-import { config, WHITEHAT_ATTESTATION_TEXT, BUCKETS } from '$server/config';
-import { openDb } from '$server/db';
-import { tipHeight, recommendedFees } from '$server/mempool';
-import { isVaultConfigured } from '$server/rescue/vault';
-import { isLocalNode } from '$server/links';
-import { indexPuzzles } from '$server/indexer/puzzles';
-import { sweep } from '$server/sweep';
-import { decodeBitcoinAddress, SINGLE_KEY_SCRIPT_TYPE_LIST } from '$server/script';
-import { generateRescueWallet } from '$server/bitcoin/wallet';
+import { config, WHITEHAT_ATTESTATION_TEXT, BUCKETS } from '#server/config';
+import { openDb } from '#server/db';
+import { tipHeight, recommendedFees } from '#server/mempool';
+import { isVaultConfigured } from '#server/rescue/vault';
+import { isLocalNode } from '#server/links';
+import { indexPuzzles } from '#server/indexer/puzzles';
+import { sweep } from '#server/sweep';
+import { decodeBitcoinAddress, SINGLE_KEY_SCRIPT_TYPE_LIST } from '#server/script';
+import { generateRescueWallet } from '#server/bitcoin/wallet';
 import {
   bitcoinRpcPublicView,
   updateSettings,
@@ -29,23 +29,23 @@ import {
   vaultKeyStatusView,
   generateVaultKey,
   type KangarooRunnerConfig
-} from '$server/settings';
+} from '#server/settings';
 import {
   MATCH_DATASETS,
   matchSetCounts,
   normalizeMatchDatasets,
   normalizePuzzleNs
-} from '$server/grinder/loadset';
-import { kangarooAvailability } from '$server/grinder/kangaroo-backends';
+} from '#server/grinder/loadset';
+import { kangarooAvailability } from '#server/grinder/kangaroo-backends';
 import {
   listDevices,
   emptyRunner,
   newRunnerId,
   migrateLegacyKangaroo
-} from '$server/grinder/devices';
+} from '#server/grinder/devices';
 import { spawnSync } from 'node:child_process';
-import { getBlockchainInfo, isRpcConfigured, resolveRpcAuth } from '$server/bitcoin/rpc';
-import { audit } from '$server/rescue/audit';
+import { getBlockchainInfo, isRpcConfigured, resolveRpcAuth } from '#server/bitcoin/rpc';
+import { audit } from '#server/rescue/audit';
 
 export const load: PageServerLoad = async () => {
   const db = openDb();

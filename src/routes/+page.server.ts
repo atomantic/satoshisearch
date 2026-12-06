@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { openDb } from '$server/db';
-import { effectiveRescue, effectiveRuntime } from '$server/settings';
-import { tipHeight } from '$server/mempool';
+import { openDb } from '#server/db';
+import { effectiveRescue, effectiveRuntime } from '#server/settings';
+import { tipHeight } from '#server/mempool';
 
 export const load: PageServerLoad = async () => {
   const db = openDb();

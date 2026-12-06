@@ -1,7 +1,7 @@
 import type { PageServerLoad, Actions } from './$types';
-import { openDb } from '$server/db';
-import { sweep } from '$server/sweep';
-import { addressLink } from '$server/links';
+import { openDb } from '#server/db';
+import { sweep } from '#server/sweep';
+import { addressLink } from '#server/links';
 
 interface Agg {
   total: number;

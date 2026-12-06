@@ -1,5 +1,5 @@
 # satoshisearch — single Node container (SvelteKit adapter-node).
-# node:sqlite (zero native DB deps) needs Node >= 22; use 22 LTS.
+# SvelteKit and node:sqlite require Node >= 22.17 for this app.
 # Multi-stage: build native grinder (libsecp256k1) + SvelteKit app.
 
 FROM debian:bookworm-slim AS grind-build

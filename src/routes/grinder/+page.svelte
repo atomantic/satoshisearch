@@ -3,7 +3,7 @@
   import { enhance } from '$app/forms';
   import { invalidateAll } from '$app/navigation';
   import { onMount, onDestroy } from 'svelte';
-  import { bigCount, btcShort, shortAddr, duration } from '$lib/format';
+  import { bigCount, btcShort, shortAddr, duration } from '#lib/format.ts';
 
   export let data: PageData;
   export let form: ActionData;
