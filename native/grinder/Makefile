@@ -18,6 +18,7 @@ LIBS := $(SECP_LIB) -lpthread
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Linux)
+  CPPFLAGS += -D_POSIX_C_SOURCE=200809L
   LIBS += -lrt
 endif
 
@@ -65,7 +66,7 @@ $(SECP_LIB): $(SECP)/include/secp256k1.h
 secp: $(SECP_LIB)
 
 %.o: %.c $(SECP_LIB)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 -include $(OBJS:.o=.d) $(KANGAROO_OBJS:.o=.d)
 

@@ -17,6 +17,8 @@ balance APIs, no scraping):
 It is the successor to `satoshifinder` / `bitfinder` / `bitfinderlite`, rebuilt as a self-hosted
 Umbrel app.
 
+Container scan artifacts are described in [Container image vulnerability evidence](docs/CONTAINER-IMAGE-EVIDENCE.md).
+
 ## Why rebuild — the P2PK correctness fix
 
 The original tools stored *derived P2PKH addresses* for early coinbase coins that actually live in
