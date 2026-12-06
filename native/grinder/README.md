@@ -35,7 +35,7 @@ previous build left a different or modified checkout, move
 `native/grinder/third_party/secp256k1` aside and rerun the build.
 
 On 2026-12-06, [upstream's published advisories](https://github.com/bitcoin-core/secp256k1/security/advisories)
-listed no entries, and an [OSV commit query](https://google.github.io/osv.dev/api/#tag/api/operation/OSV_Query)
+listed no entries, and an [OSV commit query](https://google.github.io/osv.dev/post-v1-query/)
 for the pinned SHA returned no matches. These checks cover published, indexed
 advisories and depend on the databases' mapping to this upstream commit.
 
